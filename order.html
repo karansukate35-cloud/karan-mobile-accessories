@@ -158,6 +158,11 @@ var PRODUCTS = {
   earphones: { name: "Wired Earphones with Mic", price: 199 }
 };
 
+// Order book (Google Sheet "KMA Orders", free Apps Script web app).
+// Every submitted order is saved there + emailed to the owner.
+var ORDER_API_URL = "https://script.google.com/macros/s/AKfycby17Soj9S1xxZ3fJIw00_mn31eppzOKrONvVZZX5-33rNU8JgZ49UV3PwGmUZQTkgSf/exec";
+var ORDER_API_TOKEN = "kma-orders-2026";
+
 function $(id) { return document.getElementById(id); }
 
 function updateTotal() {
@@ -220,6 +225,29 @@ $("orderForm").addEventListener("submit", function (e) {
   ];
   $("orderText").textContent = lines.join("\n");
   $("copiedMsg").style.display = "none";
+
+  // Save the order to the Google Sheet order book (fire-and-forget:
+  // the customer flow continues even if saving fails).
+  try {
+    fetch(ORDER_API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({
+        token: ORDER_API_TOKEN,
+        product: $("product").value,
+        productName: p.name,
+        qty: q,
+        total: total,
+        name: name,
+        mobile: mobile,
+        model: model,
+        address: address,
+        pincode: pin
+      })
+    });
+  } catch (e) {}
+
   setStep(2);
 });
 
