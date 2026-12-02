@@ -228,24 +228,22 @@ $("orderForm").addEventListener("submit", function (e) {
 
   // Save the order to the Google Sheet order book (fire-and-forget:
   // the customer flow continues even if saving fails).
+  // NOTE: sent as a GET (?data=...) — Apps Script web apps drop POST
+  // bodies on their redirect, so a POST never reaches the script.
   try {
-    fetch(ORDER_API_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({
-        token: ORDER_API_TOKEN,
-        product: $("product").value,
-        productName: p.name,
-        qty: q,
-        total: total,
-        name: name,
-        mobile: mobile,
-        model: model,
-        address: address,
-        pincode: pin
-      })
-    });
+    var payload = encodeURIComponent(JSON.stringify({
+      token: ORDER_API_TOKEN,
+      product: $("product").value,
+      productName: p.name,
+      qty: q,
+      total: total,
+      name: name,
+      mobile: mobile,
+      model: model,
+      address: address,
+      pincode: pin
+    }));
+    fetch(ORDER_API_URL + "?data=" + payload, { mode: "no-cors" });
   } catch (e) {}
 
   setStep(2);
