@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Order Now — Karan Mobile Accessories</title>
-<meta name="description" content="Order mobile accessories from Karan Mobile Accessories. Fill your details, send the order on Messenger and pay by prepaid UPI.">
+<meta name="description" content="Order mobile accessories from Karan Mobile Accessories. Step 1: fill your address details. Step 2: pay by prepaid UPI.">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6f8; color: #1c2733; line-height: 1.6; }
@@ -15,6 +15,10 @@
   main { max-width: 640px; margin: 0 auto; padding: 20px 14px 40px; }
   h2 { font-size: 22px; margin: 26px 0 14px; color: #0B2C4A; }
   .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .steps { display: flex; gap: 8px; margin: 18px 0 4px; }
+  .step { flex: 1; text-align: center; font-size: 14px; font-weight: 700; padding: 9px 6px; border-radius: 9px; background: #e8eef5; color: #5b6b7a; border: 1.5px solid #d5dde4; }
+  .step.active { background: #0B2C4A; color: #fff; border-color: #0B2C4A; }
+  .step.done { background: #eef7f0; color: #0a7a2e; border-color: #bfe3c9; }
   .field { margin-bottom: 16px; }
   label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 15px; }
   label .req { color: #c0392b; }
@@ -46,12 +50,16 @@
   <h1>📱 Karan Mobile Accessories</h1>
   <p>Order Form | Prepaid UPI | Delivery Across India</p>
 </header>
-<div class="strip">Fill the form • Send it on Messenger • Pay by UPI • No COD</div>
+<div class="strip">Step 1: Address Details • Step 2: Payment Details • No COD</div>
 
 <main>
-  <h2>Place Your Order</h2>
+  <div class="steps">
+    <div class="step active" id="step1Tab">1 — Address Details</div>
+    <div class="step" id="step2Tab">2 — Payment Details</div>
+  </div>
 
   <div class="card" id="formCard">
+    <h2 style="margin-top:0">Step 1 — Address Details</h2>
     <form id="orderForm" novalidate>
       <div class="field">
         <label for="product">Product <span class="req">*</span></label>
@@ -109,13 +117,13 @@
         <div class="error" id="err-pincode">Please enter a valid 6-digit pincode.</div>
       </div>
 
-      <button type="submit" class="btn btn-order">Place Order →</button>
+      <button type="submit" class="btn btn-order">Continue to Payment →</button>
     </form>
   </div>
 
   <div class="card summary" id="summaryCard">
-    <h2 style="margin-top:0">Your Order is Ready ✅</h2>
-    <p style="font-size:15px;color:#45525f">Copy the order below and send it on Messenger. You will get UPI payment details there.</p>
+    <h2 style="margin-top:0">Step 2 — Payment Details</h2>
+    <p style="font-size:15px;color:#45525f">Your address is saved. Now pay — first copy the order and send it on Messenger to get the UPI payment details.</p>
     <pre id="orderText"></pre>
     <button class="btn btn-copy" id="copyBtn" type="button">📋 Copy Order Details</button>
     <div class="copied" id="copiedMsg">Copied! Now paste it in Messenger. ✅</div>
@@ -130,7 +138,7 @@
       </ol>
     </div>
     <div class="soon">🔜 Online <b>Pay Now</b> button (UPI / Card) is coming soon — our payment gateway is being activated.</div>
-    <button class="btn btn-back" id="editBtn" type="button">← Edit Details</button>
+    <button class="btn btn-back" id="editBtn" type="button">← Back to Address Details</button>
   </div>
 
   <p style="text-align:center;margin-top:18px"><a href="index.html" style="color:#0B2C4A;font-weight:700">← Back to all products</a></p>
@@ -173,6 +181,14 @@ $("qty").addEventListener("change", updateTotal);
 
 function showErr(id, show) { $(id).style.display = show ? "block" : "none"; }
 
+function setStep(n) {
+  $("step1Tab").className = "step" + (n === 1 ? " active" : " done");
+  $("step2Tab").className = "step" + (n === 2 ? " active" : "");
+  $("formCard").style.display = n === 1 ? "block" : "none";
+  $("summaryCard").style.display = n === 2 ? "block" : "none";
+  window.scrollTo(0, 0);
+}
+
 $("orderForm").addEventListener("submit", function (e) {
   e.preventDefault();
   var ok = true;
@@ -203,10 +219,8 @@ $("orderForm").addEventListener("submit", function (e) {
     "Pincode: " + pin
   ];
   $("orderText").textContent = lines.join("\n");
-  $("formCard").style.display = "none";
-  $("summaryCard").style.display = "block";
   $("copiedMsg").style.display = "none";
-  window.scrollTo(0, 0);
+  setStep(2);
 });
 
 $("copyBtn").addEventListener("click", function () {
@@ -224,8 +238,7 @@ $("copyBtn").addEventListener("click", function () {
 });
 
 $("editBtn").addEventListener("click", function () {
-  $("summaryCard").style.display = "none";
-  $("formCard").style.display = "block";
+  setStep(1);
 });
 </script>
 </body>
