@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Now — Karan Mobile Accessories</title>
+<meta name="description" content="Order mobile accessories from Karan Mobile Accessories. Fill your details, send the order on Messenger and pay by prepaid UPI.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6f8; color: #1c2733; line-height: 1.6; }
+  header { background: #0B2C4A; color: #fff; text-align: center; padding: 32px 16px 24px; }
+  header h1 { font-size: 28px; margin-bottom: 6px; }
+  header p { font-size: 16px; opacity: .92; }
+  .strip { background: #FF9933; color: #1c2733; text-align: center; font-weight: 700; padding: 10px 12px; font-size: 15px; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 14px 40px; }
+  h2 { font-size: 22px; margin: 26px 0 14px; color: #0B2C4A; }
+  .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .field { margin-bottom: 16px; }
+  label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 15px; }
+  label .req { color: #c0392b; }
+  label .hint { font-weight: 400; color: #5b6b7a; font-size: 13px; }
+  input, select, textarea { width: 100%; padding: 11px 12px; font-size: 16px; border: 1.5px solid #c8d2db; border-radius: 9px; font-family: inherit; background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #0B2C4A; }
+  textarea { min-height: 84px; resize: vertical; }
+  .total { background: #eef7f0; border: 1.5px solid #bfe3c9; border-radius: 10px; padding: 12px 16px; font-size: 18px; font-weight: 800; color: #0a7a2e; margin: 4px 0 16px; }
+  .btn { display: block; width: 100%; text-align: center; text-decoration: none; font-weight: 700; border: none; cursor: pointer; border-radius: 9px; padding: 13px 10px; margin-top: 12px; font-size: 17px; font-family: inherit; }
+  .btn-order { background: #0B2C4A; color: #fff; }
+  .btn-copy { background: #0a7a2e; color: #fff; }
+  .btn-msg { background: #0084ff; color: #fff; }
+  .btn-back { background: #e8eef5; color: #0B2C4A; }
+  .error { color: #c0392b; font-size: 14px; margin-top: 4px; display: none; }
+  .summary { display: none; }
+  .summary pre { background: #f4f6f8; border: 1.5px solid #d5dde4; border-radius: 10px; padding: 14px; white-space: pre-wrap; word-wrap: break-word; font-family: inherit; font-size: 15px; margin: 10px 0 4px; }
+  .paybox { background: #fff8e6; border: 1px solid #ffe1a1; border-radius: 12px; padding: 16px 18px; margin-top: 18px; font-size: 15px; }
+  .paybox ol { padding-left: 22px; }
+  .paybox li { margin-bottom: 6px; }
+  .soon { background: #eef2f6; border: 1px dashed #9fb0c0; border-radius: 10px; padding: 12px 14px; margin-top: 14px; font-size: 14px; color: #45525f; text-align: center; }
+  .copied { color: #0a7a2e; font-weight: 700; font-size: 14px; display: none; margin-top: 6px; text-align: center; }
+  footer { text-align: center; color: #5b6b7a; font-size: 14px; padding: 22px 14px 34px; }
+  footer a { color: #0B2C4A; }
+  @media (max-width: 480px) { header h1 { font-size: 23px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>📱 Karan Mobile Accessories</h1>
+  <p>Order Form | Prepaid UPI | Delivery Across India</p>
+</header>
+<div class="strip">Fill the form • Send it on Messenger • Pay by UPI • No COD</div>
+
+<main>
+  <h2>Place Your Order</h2>
+
+  <div class="card" id="formCard">
+    <form id="orderForm" novalidate>
+      <div class="field">
+        <label for="product">Product <span class="req">*</span></label>
+        <select id="product" required>
+          <option value="">— Select a product —</option>
+          <option value="combo">Cover + Tempered Glass Combo — ₹299</option>
+          <option value="cover">Silicone Back Cover — ₹199</option>
+          <option value="cable">Braided Type-C Fast Charging Cable (1M) — ₹199</option>
+          <option value="charger">20W Type-C Fast Charger — ₹349</option>
+          <option value="earphones">Wired Earphones with Mic — ₹199</option>
+        </select>
+        <div class="error" id="err-product">Please select a product.</div>
+      </div>
+
+      <div class="field">
+        <label for="qty">Quantity <span class="req">*</span></label>
+        <select id="qty">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+
+      <div class="total" id="totalBox">Total: ₹0 — select a product</div>
+
+      <div class="field">
+        <label for="name">Your Name <span class="req">*</span></label>
+        <input type="text" id="name" placeholder="e.g. Rahul Burgule" autocomplete="name">
+        <div class="error" id="err-name">Please enter your name.</div>
+      </div>
+
+      <div class="field">
+        <label for="mobile">Mobile Number <span class="req">*</span> <span class="hint">(10 digits)</span></label>
+        <input type="tel" id="mobile" placeholder="e.g. 9876543210" inputmode="numeric" autocomplete="tel">
+        <div class="error" id="err-mobile">Please enter a valid 10-digit mobile number.</div>
+      </div>
+
+      <div class="field">
+        <label for="model">Phone Model <span class="req" id="modelReq" style="display:none">*</span> <span class="hint">Required for covers — e.g. Samsung M14, Redmi Note 12</span></label>
+        <input type="text" id="model" placeholder="e.g. Samsung Galaxy M14">
+        <div class="error" id="err-model">Phone model is required for covers and combos.</div>
+      </div>
+
+      <div class="field">
+        <label for="address">Full Address <span class="req">*</span> <span class="hint">(House no, street, area, city)</span></label>
+        <textarea id="address" placeholder="e.g. Flat 4, Shanti Niwas, MG Road, Ahmednagar"></textarea>
+        <div class="error" id="err-address">Please enter your full address.</div>
+      </div>
+
+      <div class="field">
+        <label for="pincode">Pincode <span class="req">*</span> <span class="hint">(6 digits)</span></label>
+        <input type="text" id="pincode" placeholder="e.g. 414001" inputmode="numeric" maxlength="6">
+        <div class="error" id="err-pincode">Please enter a valid 6-digit pincode.</div>
+      </div>
+
+      <button type="submit" class="btn btn-order">Place Order →</button>
+    </form>
+  </div>
+
+  <div class="card summary" id="summaryCard">
+    <h2 style="margin-top:0">Your Order is Ready ✅</h2>
+    <p style="font-size:15px;color:#45525f">Copy the order below and send it on Messenger. You will get UPI payment details there.</p>
+    <pre id="orderText"></pre>
+    <button class="btn btn-copy" id="copyBtn" type="button">📋 Copy Order Details</button>
+    <div class="copied" id="copiedMsg">Copied! Now paste it in Messenger. ✅</div>
+    <a class="btn btn-msg" href="https://m.me/sukatekaran" target="_blank" rel="noopener">Send Order on Messenger →</a>
+
+    <div class="paybox">
+      <b>How to Pay 💳</b>
+      <ol>
+        <li>Send this order on Messenger (button above).</li>
+        <li>You will receive the UPI payment details on Messenger.</li>
+        <li><b>Pay first</b> — your order ships after payment. No COD.</li>
+      </ol>
+    </div>
+    <div class="soon">🔜 Online <b>Pay Now</b> button (UPI / Card) is coming soon — our payment gateway is being activated.</div>
+    <button class="btn btn-back" id="editBtn" type="button">← Edit Details</button>
+  </div>
+
+  <p style="text-align:center;margin-top:18px"><a href="index.html" style="color:#0B2C4A;font-weight:700">← Back to all products</a></p>
+</main>
+
+<footer>
+  Karan Mobile Accessories • Ahmednagar, Maharashtra<br>
+  Facebook: <a href="https://www.facebook.com/sukatekaran">Sukate Karan</a>
+</footer>
+
+<script>
+var PRODUCTS = {
+  combo:     { name: "Cover + Tempered Glass Combo", price: 299 },
+  cover:     { name: "Silicone Back Cover", price: 199 },
+  cable:     { name: "Braided Type-C Fast Charging Cable (1M)", price: 199 },
+  charger:   { name: "20W Type-C Fast Charger", price: 349 },
+  earphones: { name: "Wired Earphones with Mic", price: 199 }
+};
+
+function $(id) { return document.getElementById(id); }
+
+function updateTotal() {
+  var p = PRODUCTS[$("product").value];
+  var q = parseInt($("qty").value, 10) || 1;
+  if (p) { $("totalBox").textContent = "Total: ₹" + (p.price * q) + "  (" + p.name + " × " + q + ")"; }
+  else { $("totalBox").textContent = "Total: ₹0 — select a product"; }
+  var needsModel = ($("product").value === "combo" || $("product").value === "cover");
+  $("modelReq").style.display = needsModel ? "inline" : "none";
+}
+
+$("product").addEventListener("change", updateTotal);
+$("qty").addEventListener("change", updateTotal);
+
+// Pre-select product from ?product=...
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var p = params.get("product");
+  if (p && PRODUCTS[p]) { $("product").value = p; updateTotal(); }
+})();
+
+function showErr(id, show) { $(id).style.display = show ? "block" : "none"; }
+
+$("orderForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var ok = true;
+  var p = PRODUCTS[$("product").value];
+  showErr("err-product", !p); if (!p) ok = false;
+  var name = $("name").value.trim();
+  showErr("err-name", name.length < 2); if (name.length < 2) ok = false;
+  var mobile = $("mobile").value.replace(/\D/g, "");
+  showErr("err-mobile", !/^[6-9]\d{9}$/.test(mobile)); if (!/^[6-9]\d{9}$/.test(mobile)) ok = false;
+  var model = $("model").value.trim();
+  var needsModel = ($("product").value === "combo" || $("product").value === "cover");
+  showErr("err-model", needsModel && !model); if (needsModel && !model) ok = false;
+  var address = $("address").value.trim();
+  showErr("err-address", address.length < 10); if (address.length < 10) ok = false;
+  var pin = $("pincode").value.replace(/\D/g, "");
+  showErr("err-pincode", !/^[1-9]\d{5}$/.test(pin)); if (!/^[1-9]\d{5}$/.test(pin)) ok = false;
+  if (!ok) return;
+
+  var q = parseInt($("qty").value, 10) || 1;
+  var total = p.price * q;
+  var lines = [
+    "New Order - Karan Mobile Accessories",
+    "Product: " + p.name + " x " + q + " = Rs." + total,
+    "Name: " + name,
+    "Mobile: " + mobile,
+    "Phone Model: " + (model || "-"),
+    "Address: " + address,
+    "Pincode: " + pin
+  ];
+  $("orderText").textContent = lines.join("\n");
+  $("formCard").style.display = "none";
+  $("summaryCard").style.display = "block";
+  $("copiedMsg").style.display = "none";
+  window.scrollTo(0, 0);
+});
+
+$("copyBtn").addEventListener("click", function () {
+  var text = $("orderText").textContent;
+  function done() { $("copiedMsg").style.display = "block"; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+  } else { fallback(); }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+});
+
+$("editBtn").addEventListener("click", function () {
+  $("summaryCard").style.display = "none";
+  $("formCard").style.display = "block";
+});
+</script>
+</body>
+</html>
